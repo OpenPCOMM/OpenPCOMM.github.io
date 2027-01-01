@@ -1,0 +1,37 @@
+# Puts the web page of the latest build of PCOMM on the site, one time each day.
+name: Update the web version
+
+on:
+  # The gateway gets the same page at 05:17.
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: update-terminal
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v7
+      - run: tools/update-terminal.sh
+      - name: Commit and publish the page if it changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add terminal
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update the web version to the latest build"
+          git push
+          # A push with the token of a workflow does not start a Pages build.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

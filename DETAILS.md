@@ -34,9 +34,16 @@ does not fit on the screen of the demonstration.
 
 ## The web version
 
-The directory `terminal` is a release of the
+The directory `terminal` is the
 [web page in PCOMM](https://github.com/OpenPCOMM/PCOMM/blob/main/docs/web.md).
-Do not change its files here. To use a new release:
+Do not change its files here. `terminal.yml` gets the page of the
+[latest build](https://github.com/OpenPCOMM/PCOMM/releases/tag/latest-build)
+one time each day. If the page changed, it makes a commit on `main` and
+publishes the site. To get a new page immediately, start the workflow
+`Update the web version` in GitHub Actions.
+
+To go back to a release, stop that workflow in GitHub Actions. Then put the
+release into the site:
 
     tools/update-terminal.sh VERSION
 
