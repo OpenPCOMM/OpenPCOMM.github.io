@@ -1,5 +1,5 @@
 title: OpenPCOMM
-description: An open-source terminal emulator for Windows. Connect to IBM mainframes today. IBM i and VT hosts come next.
+description: An open-source terminal emulator for Windows. Connect to IBM mainframes and IBM i systems today. VT hosts come next.
 url: https://openpcomm.github.io
 source_url: https://github.com/OpenPCOMM/PCOMM
 exclude: [README.md, DETAILS.md, COMMERCIAL.md, LICENSE, Gemfile, Gemfile.lock, tests, tools, vendor]
