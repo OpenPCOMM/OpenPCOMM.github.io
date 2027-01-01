@@ -1,0 +1,85 @@
+---
+layout: default
+hero: hero.html
+---
+<section id="today" class="split">
+  <div>
+    <h2>What you can do today</h2>
+    <dl class="features">
+      <dt>Sign on to a mainframe</dt>
+      <dd>Use 3270 screens over Telnet, with the standard screen sizes and your own sizes.</dd>
+      <dt>Keep your profiles</dt>
+      <dd>Open the <code>.ws</code> files that you already have. OpenPCOMM changes only the values that you change.</dd>
+      <dt>Work in many sessions</dt>
+      <dd>Run up to 52 sessions together. Save them as a group and start them in one step.</dd>
+      <dt>Use the Windows that you have</dt>
+      <dd>One build is for 64-bit Windows 7 and later. The other is for 32-bit Windows 95 and later.</dd>
+    </dl>
+  </div>
+  <figure>
+    <img src="{{ '/assets/img/session-3270.png' | relative_url }}" width="655" height="510" loading="lazy" alt="An OpenPCOMM session window. It shows a menu bar, a toolbar and a 3270 test screen with colored text and input fields.">
+    <figcaption>Version 0.1 with a 3270 test host, in Wine.</figcaption>
+  </figure>
+</section>
+
+<section class="limits" aria-labelledby="limits-title">
+  <h2 id="limits-title">Know the limits first</h2>
+  <ul>
+    <li><strong>No secure connections yet.</strong> OpenPCOMM does not open a profile that asks for TLS.</li>
+    <li><strong>Tested only in Wine.</strong> It still needs a test on a real Windows computer.</li>
+    <li><strong>No download yet.</strong> You build the program from its source.</li>
+  </ul>
+</section>
+
+<section id="hosts" class="split flip">
+  <div>
+    <h2>Three families of hosts</h2>
+    <table>
+      <thead><tr><th scope="col">Host</th><th scope="col">Display</th><th scope="col">State</th></tr></thead>
+      <tbody>
+      {%- for host in site.data.hosts %}
+        <tr><th scope="row">{{ host.name }}</th><td>{{ host.display }}</td><td><span class="state {{ host.state }}">{{ host.label }}</span></td></tr>
+      {%- endfor %}
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="{{ '/assets/img/session-5250.png' | relative_url }}" width="798" height="559" loading="lazy" alt="An OpenPCOMM session window with a 5250 test screen. A confirmation window is open on top of selection fields and scroll bars.">
+    <figcaption>The unfinished 5250 display, with a test host.</figcaption>
+  </figure>
+</section>
+
+<section id="roadmap">
+  <h2>The roadmap has 14 steps</h2>
+  <p class="lead">Each step uses the steps before it. Version 1.0 has all of them.</p>
+  <div class="versions">
+  {%- assign number = 0 %}
+  {%- for version in site.data.roadmap %}
+    <div class="version">
+      <h3 class="ribbon {{ version.state }}">Version {{ version.version }}</h3>
+      <ol start="{{ number | plus: 1 }}">
+      {%- for step in version.steps %}
+        {%- assign number = number | plus: 1 %}
+        <li class="{{ step.state }}"><strong>{{ step.name }}</strong>{% if step.state == "done" %} <span class="state done">Done</span>{% elsif step.state == "active" %} <span class="state active">In progress</span>{% endif %}<br>{{ step.result }}</li>
+      {%- endfor %}
+      </ol>
+    </div>
+  {%- endfor %}
+  </div>
+  <p><a href="{{ site.source_url }}/blob/main/docs/roadmap-details.md">Read the tasks for each step</a></p>
+</section>
+
+<section id="help">
+  <h2>Help test it</h2>
+  <p class="lead">A test on a real Windows computer with a real host helps most. Old <code>.ws</code> profiles also help, because no test has used one from a real installation.</p>
+  <ol class="steps">
+    <li><a href="{{ site.source_url }}/blob/main/docs/building.md">Build the program</a> from its source.</li>
+    <li>Sign on to a host. The guide to the <a href="{{ site.source_url }}/blob/main/docs/session-window.md">session window</a> lists the keys.</li>
+    <li><a href="{{ site.source_url }}/issues/new">Open an issue</a> and tell us what you saw. Issues are public, so remove private host data first.</li>
+  </ol>
+</section>
+
+<section id="license">
+  <h2>License</h2>
+  <p>OpenPCOMM is available under the <a href="{{ site.source_url }}/blob/main/LICENSE">AGPL-3.0-only</a> license. If those terms do not fit your use, a <a href="{{ site.source_url }}/blob/main/COMMERCIAL.md">commercial license</a> is also available.</p>
+</section>

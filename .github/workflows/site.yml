@@ -1,0 +1,29 @@
+# Builds the site as GitHub Pages does, then examines the HTML and the links.
+name: Site
+
+on:
+  pull_request:
+    paths-ignore: [tests/**, tools/**, "*.md", LICENSE, .github/workflows/demo.yml]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      LANG: C.UTF-8
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+      - run: bundle exec jekyll build
+      - run: bundle exec htmlproofer _site --disable-external --swap-urls '^https\://openpcomm.github.io:'

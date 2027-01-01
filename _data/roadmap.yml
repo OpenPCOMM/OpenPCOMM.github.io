@@ -1,0 +1,25 @@
+# The versions and their steps. The page and the demonstration use this file.
+# state: done, active or planned. The page calculates the step numbers.
+- version: "0.1"
+  state: done
+  steps:
+    - { name: Foundation, result: Build and test an empty program, state: done }
+    - { name: Telnet and text, result: Connect to a host and see the data in a trace, state: done }
+    - { name: 3270 display, result: Show a mainframe screen, state: done }
+    - { name: Session window, result: Sign on to a mainframe in a window, state: done }
+- version: "0.5"
+  state: active
+  steps:
+    - { name: 5250 display, result: Sign on to an IBM i system, state: active }
+    - { name: VT display, result: "Sign on to a Linux, UNIX or OpenVMS host", state: planned }
+    - { name: Security, result: Use TLS and certificates, state: planned }
+    - { name: Keyboard and macros, result: Do daily work without the mouse, state: planned }
+    - { name: Printing, result: Print screens and host print jobs, state: planned }
+    - { name: File transfer, result: Move files to and from each host type, state: planned }
+- version: "1.0"
+  state: planned
+  steps:
+    - { name: Programming interfaces, result: Run programs that control a session, state: planned }
+    - { name: Graphics and languages, result: See host graphics and use all languages, state: planned }
+    - { name: SNA connections, result: Connect without Telnet, state: planned }
+    - { name: Setup and release, result: Install the program and get help, state: planned }
