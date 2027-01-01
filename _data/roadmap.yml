@@ -19,7 +19,7 @@
 - version: "1.0"
   state: active
   steps:
-    - { name: Programming interfaces, result: Run programs that control a session, state: active }
-    - { name: Graphics and languages, result: See host graphics and use all languages, state: planned }
+    - { name: Programming interfaces, result: Run programs that control a session, state: done }
+    - { name: Graphics and languages, result: See host graphics and use all languages, state: active }
     - { name: SNA connections, result: Connect without Telnet, state: planned }
     - { name: Setup and release, result: Install the program and get help, state: planned }
