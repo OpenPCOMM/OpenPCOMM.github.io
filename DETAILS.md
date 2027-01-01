@@ -32,6 +32,14 @@ and "Know the limits first".
 The name of a step must have a maximum of 22 characters. A longer name
 does not fit on the screen of the demonstration.
 
+## The web version
+
+The directory `terminal` is a release of the
+[web page in PCOMM](https://github.com/OpenPCOMM/PCOMM/blob/main/docs/web.md).
+Do not change its files here. To use a new release:
+
+    tools/update-terminal.sh VERSION
+
 ## The demonstration
 
 The demonstration is JavaScript without packages. It does not connect to
@@ -66,7 +74,7 @@ leave the demonstration.
 | Command | Tests |
 | --- | --- |
 | `node --test tests/*.mjs` | The demonstration. Use Node.js 22 or later |
-| `bundle exec jekyll build && bundle exec htmlproofer _site --disable-external --swap-urls '^https\://openpcomm.github.io:'` | The HTML, the pictures and the links in the site |
+| `bundle exec jekyll build && bundle exec htmlproofer _site --disable-external --ignore-urls 'http://127.0.0.1:8023' --swap-urls '^https\://openpcomm.github.io:'` | The HTML, the pictures and the links in the site |
 
 A pull request starts only the tests for the files that it changes. A
 commit on `main` starts all tests.
