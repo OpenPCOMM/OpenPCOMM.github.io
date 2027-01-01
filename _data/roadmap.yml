@@ -14,7 +14,7 @@
     - { name: VT display, result: "Sign on to a Linux, UNIX or OpenVMS host", state: done }
     - { name: Security, result: Use TLS and certificates, state: done }
     - { name: Keyboard and macros, result: Do daily work without the mouse, state: done }
-    - { name: Printing, result: Print screens and host print jobs, state: planned }
+    - { name: Printing, result: Print screens and host print jobs, state: done }
     - { name: File transfer, result: Move files to and from each host type, state: planned }
 - version: "1.0"
   state: planned
