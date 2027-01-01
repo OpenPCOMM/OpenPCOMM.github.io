@@ -14,6 +14,8 @@ hero: hero.html
       <dd>Open the <code>.ws</code> files that you already have. OpenPCOMM changes only the values that you change.</dd>
       <dt>Connect securely</dt>
       <dd>Use TLS in the Windows program. It examines the certificate of the host and stops if there is a problem. Sign on with your own certificate, a smart card or Kerberos.</dd>
+      <dt>Connect without Telnet</dt>
+      <dd>Use SNA on Ethernet, on an emulated SDLC line, or on an IP network with Enterprise Extender or AnyNet. These connections have no security.</dd>
       <dt>Work your way</dt>
       <dd>Give your own functions to the keys, the mouse, a pop-up keypad and the toolbar. Record a macro, or open the <code>.mac</code> files that you already have. Write scripts in Lua or VBScript.</dd>
       <dt>Move data to a spreadsheet</dt>
@@ -45,6 +47,7 @@ hero: hero.html
   <ul>
     <li><strong>No secure connections in the DOS program.</strong> It does not open a profile that asks for TLS. The Windows program has them.</li>
     <li><strong>Tested only in Wine, with test hosts.</strong> It still needs a test on a real Windows computer with a real printer, and tests with real mainframe, IBM i and OpenVMS systems.</li>
+    <li><strong>No test of SNA with a production host.</strong> A 3270 session operates with VTAM on an emulated mainframe and an emulated SDLC line. We tested the other types of SNA connection only with our own test programs.</li>
     <li><strong>No finished version yet.</strong> The downloads are the <a href="{{ site.download_url }}">latest build</a>. It changes after each change of the program, and it can have errors.</li>
   </ul>
 </section>
