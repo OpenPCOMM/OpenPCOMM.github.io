@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- assign title = page.title | default: "OpenPCOMM: an open-source terminal emulator for Windows" %}
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#1B6B6B">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ site.description }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ '/assets/img/social.png' | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" href="{{ '/assets/img/openpcomm-icon-small.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preload" href="{{ '/assets/fonts/libre-bodoni.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  <noscript><style>.titlebar, .keypad, .caption, #demo-screen, #demo-input { display: none !important; }</style></noscript>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  <div class="desk">
+    <header class="masthead wrap">
+      <a class="logo" href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/openpcomm-lockup-dark.svg' | relative_url }}" width="1952" height="536" alt="OpenPCOMM home"></a>
+      <nav aria-label="Main">
+        <a href="{{ '/#today' | relative_url }}">What works</a>
+        <a href="{{ '/#roadmap' | relative_url }}">Roadmap</a>
+        <a href="{{ '/#help' | relative_url }}">Help test it</a>
+        <a href="{{ site.source_url }}">GitHub</a>
+      </nav>
+    </header>
+    {%- if page.hero %}
+    {% include {{ page.hero }} %}
+    {%- endif %}
+  </div>
+  <main id="main" class="wrap">
+{{ content }}
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>OpenPCOMM is an independent project. IBM does not sponsor or endorse it. IBM and Personal Communications are trademarks of International Business Machines Corporation.</p>
+      <p><a href="{{ site.source_url }}">Source code</a> <a href="https://github.com/OpenPCOMM/OpenPCOMM.github.io">Source of this website</a> <a href="https://github.com/OpenPCOMM/brand">Logo</a></p>
+    </div>
+  </footer>
+</body>
+</html>
