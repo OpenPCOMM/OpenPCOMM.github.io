@@ -21,5 +21,5 @@
   steps:
     - { name: Programming interfaces, result: Run programs that control a session, state: done }
     - { name: Graphics and languages, result: See host graphics and use all languages, state: done }
-    - { name: SNA connections, result: Connect without Telnet, state: active }
-    - { name: Setup and release, result: Install the program and get help, state: planned }
+    - { name: SNA connections, result: Connect without Telnet, state: done }
+    - { name: Setup and release, result: Install the program and get help, state: active }
