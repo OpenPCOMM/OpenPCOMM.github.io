@@ -3,7 +3,7 @@ description: An open-source terminal emulator for Windows. Connect to IBM mainfr
 url: https://openpcomm.github.io
 source_url: https://github.com/OpenPCOMM/PCOMM
 # CI of PCOMM replaces the files of this release after each commit on main.
-download_url: https://github.com/OpenPCOMM/PCOMM/releases/tag/latest-build
+download_url: https://github.com/OpenPCOMM/PCOMM/releases/latest
 exclude: [README.md, DETAILS.md, COMMERCIAL.md, LICENSE, Gemfile, Gemfile.lock, tests, tools, vendor]
 # Do not add the style sheet of the default GitHub Pages theme.
 theme: null
