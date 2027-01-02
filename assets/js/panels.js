@@ -146,7 +146,7 @@ export class HostsPanel extends Panel {
       screen.write(row, MARGIN, host.name, "white");
       row = this.stateList(screen, row + 1, [{ ...host, name: `${host.display} display` }], 18) + 1;
     }
-    this.paragraph(screen, row + 1, "OpenPCOMM does not have secure connections yet. They are step 7 of the roadmap.");
+    this.paragraph(screen, row + 1, "Connections can be secure, with TLS and certificates. The DOS program does not have them.");
   }
 }
 

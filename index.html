@@ -9,11 +9,11 @@ hero: hero.html
       <dt>Sign on to each type of host</dt>
       <dd>Use 3270 and 5250 screens over Telnet. The 5250 display includes windows, menu bars and mouse functions.</dd>
       <dt>Use Linux, UNIX and OpenVMS</dt>
-      <dd>Select a terminal from VT52 to VT525, xterm or ANSI. You can go back to old rows, edit a VT340 form, and print the text that the host sends. Only the Windows program has VT screens.</dd>
+      <dd>Select a terminal from VT52 to VT525, xterm or ANSI. You can go back to old rows, edit a VT340 form, and print the text that the host sends. The DOS program and the web version do not have VT screens.</dd>
       <dt>Keep your profiles</dt>
       <dd>Open the <code>.ws</code> files that you already have. OpenPCOMM changes only the values that you change.</dd>
       <dt>Connect securely</dt>
-      <dd>Use TLS in the Windows program. It examines the certificate of the host and stops if there is a problem. Sign on with your own certificate, a smart card or Kerberos.</dd>
+      <dd>Use TLS on Windows, macOS and Linux. The program examines the certificate of the host and stops if there is a problem. Sign on with your own certificate, a smart card or Kerberos.</dd>
       <dt>Connect without Telnet</dt>
       <dd>Use SNA on Ethernet, on an emulated SDLC line, or on an IP network with Enterprise Extender or AnyNet. These connections have no security.</dd>
       <dt>Work your way</dt>
@@ -31,7 +31,9 @@ hero: hero.html
       <dt>Work in many sessions</dt>
       <dd>Run up to 52 sessions together. Save them as a group and start them in one step.</dd>
       <dt>Use the Windows that you have</dt>
-      <dd>One build is for 64-bit Windows 7 and later. The other is for 32-bit Windows 95 and later.</dd>
+      <dd>One setup program installs it on Windows 95 and later. An administrator can install it without questions, and lock functions with policies.</dd>
+      <dt>Work with a screen reader or without a mouse</dt>
+      <dd>On Windows, a screen reader can read the session. All windows operate with the keyboard, and F1 opens the help.</dd>
       <dt>Use it in your browser</dt>
       <dd>The <a href="{{ '/terminal/' | relative_url }}">web version</a> has 3270 and 5250 screens. You start a <a href="https://github.com/OpenPCOMM/gateway">small gateway</a> on your computer, and your data goes directly to your host.</dd>
     </dl>
@@ -45,10 +47,11 @@ hero: hero.html
 <section class="limits" aria-labelledby="limits-title">
   <h2 id="limits-title">Know the limits first</h2>
   <ul>
-    <li><strong>No secure connections in the DOS program.</strong> It does not open a profile that asks for TLS. The Windows program has them.</li>
+    <li><strong>No secure connections in the DOS program.</strong> It does not open a profile that asks for TLS. The programs for Windows, macOS and Linux have them.</li>
     <li><strong>Tested only in Wine, with test hosts.</strong> It still needs a test on a real Windows computer with a real printer, and tests with real mainframe, IBM i and OpenVMS systems.</li>
     <li><strong>No test of SNA with a production host.</strong> A 3270 session operates with VTAM on an emulated mainframe and an emulated SDLC line. We tested the other types of SNA connection only with our own test programs.</li>
-    <li><strong>No finished version yet.</strong> The downloads are the <a href="{{ site.download_url }}">latest build</a>. It changes after each change of the program, and it can have errors.</li>
+    <li><strong>No signature on the files yet.</strong> Windows and macOS show a warning the first time.</li>
+    <li><strong>Not all functions of IBM Personal Communications.</strong> The <a href="{{ site.source_url }}/blob/main/docs/comparison.md">comparison</a> tells what is different.</li>
   </ul>
 </section>
 
@@ -94,7 +97,7 @@ hero: hero.html
   <h2>Help test it</h2>
   <p class="lead">A test on a real Windows computer with a real host helps most. Old <code>.ws</code> profiles also help, because no test has used one from a real installation.</p>
   <ol class="steps">
-    <li><a href="{{ site.download_url }}">Download the latest build</a> for Windows or DOS.</li>
+    <li><a href="{{ site.download_url }}">Download version 1.0</a>.</li>
     <li>Sign on to a host. The guide to the <a href="{{ site.source_url }}/blob/main/docs/session-window.md">session window</a> lists the keys.</li>
     <li><a href="{{ site.source_url }}/issues/new">Open an issue</a> and tell us what you saw. Issues are public, so remove private host data first.</li>
   </ol>

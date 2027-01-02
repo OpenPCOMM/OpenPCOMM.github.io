@@ -17,9 +17,9 @@
     - { name: Printing, result: Print screens and host print jobs, state: done }
     - { name: File transfer, result: Move files to and from each host type, state: done }
 - version: "1.0"
-  state: active
+  state: done
   steps:
     - { name: Programming interfaces, result: Run programs that control a session, state: done }
     - { name: Graphics and languages, result: See host graphics and use all languages, state: done }
     - { name: SNA connections, result: Connect without Telnet, state: done }
-    - { name: Setup and release, result: Install the program and get help, state: active }
+    - { name: Setup and release, result: Install the program and get help, state: done }
